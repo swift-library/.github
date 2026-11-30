@@ -181,11 +181,11 @@
       "repositories": [
         {
           "name": "skills",
-          "outcome": "Build and maintain Swift packages and Apple apps with agent skills in a single plugin.",
+          "outcome": "Build and maintain Swift packages and Apple apps with agent skills.",
           "icon": "https://raw.githubusercontent.com/swift-library/skills/HEAD/Documentation/Assets/Logo.png",
           "kind": "distribution",
           "title": "skills",
-          "about": "Build and maintain Swift packages and Apple apps with agent skills in a single plugin."
+          "about": "Build and maintain Swift packages and Apple apps with agent skills."
         }
       ]
     }

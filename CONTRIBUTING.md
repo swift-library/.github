@@ -16,7 +16,7 @@ Run the affected repository's declared checks before pushing and include the
 results in the pull request. Here, run `actionlint`, `git diff --check` and
 check relative Markdown links. Render the profile, social previews and terminal
 SVGs locally with the
-[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/skills/github-readme-design/references/renderers.md).
+[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md).
 Use its `profile check`, `social-preview check` and `terminal check` commands
 for the outputs you change; [DESIGN.md](DESIGN.md#organization-profile-and-catalog)
 shows the profile commands. CI checks organization membership and About text
@@ -48,7 +48,7 @@ and follow its identity setup. Declare package validation in
 `.github/swift-package.json` and release metadata in `.github/release.json`.
 Use the [github-workflows README](https://github.com/swift-library/github-workflows#readme)
 for the job catalog, caller interfaces and pinning, and the
-[shared CI contract](https://github.com/swift-library/skills/blob/master/skills/swiftpm-github-release/references/shared-ci.md)
+[shared CI contract](https://github.com/swift-library/skills/blob/master/plugins/swift-lang-pm/skills/swiftpm-github-release/references/shared-ci.md)
 for package requirements. Declare exactly `policy / policy` and
 `validate / result` as required checks, and add the repository to the
 [maintenance declaration](MAINTENANCE.md#settings-declaration) and profile catalog.
