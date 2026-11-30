@@ -24,7 +24,7 @@ validation remain in each package.
 - Keep thin callers in `.github/workflows` and variable values in
   package-owned configuration.
 - Render presentation assets locally with the
-  [github-readme-design toolchain](https://github.com/showxu/skills/blob/master/skills/github-readme-design/references/renderers.md).
+  [github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md).
 
 ## Validation
 

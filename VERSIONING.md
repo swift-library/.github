@@ -198,4 +198,4 @@ contributor instructions and a private security reporting route.
 - [Swift Runtime Library Exception](https://spdx.org/licenses/Swift-exception.html)
 - [Xcode support and minimum deployment targets](https://developer.apple.com/support/xcode/)
 - [Shared workflows](https://github.com/swift-library/github-workflows#readme)
-- [Shared CI contract](https://github.com/swift-library/skills/blob/master/skills/swiftpm-github-release/references/shared-ci.md)
+- [Shared CI contract](https://github.com/swift-library/skills/blob/master/plugins/swift-lang-pm/skills/swiftpm-github-release/references/shared-ci.md)

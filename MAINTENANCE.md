@@ -267,7 +267,7 @@ record family policy for maintainer review; the shared checker validates the
     },
     "swift-library/skills": {
       "default_branch": "master",
-      "description": "Build and maintain Swift packages and Apple apps with agent skills in a single plugin.",
+      "description": "Build and maintain Swift packages and Apple apps with agent skills.",
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -690,7 +690,7 @@ release.
     {
       "repository": "swift-library/skills",
       "command": [
-        "python3", "-B", "skills/swiftpm-docs/scripts/export_profile.py",
+        "python3", "-B", "plugins/swift-lang-pm/skills/swiftpm-docs/scripts/export_profile.py",
         "--profile", "minimal",
         "--package-root", "{template}", "--output", "{output}",
         "--set", "repo-name=swift-package-template",
@@ -708,7 +708,7 @@ release.
     {
       "repository": "showxu/skills",
       "command": [
-        "python3", "-B", "skills/apple-framework-icon-design/scripts/design_icons.py",
+        "python3", "-B", "plugins/product-design/skills/apple-framework-icon-design/scripts/design_icons.py",
         "{declaration}/DESIGN.md", "--out", "{output}",
         "--name", "swift-package-template", "--png"
       ],

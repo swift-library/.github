@@ -208,7 +208,7 @@ sentences. Put details, measurements, scope, and limits in Documentation and
 link to them. Library Quick look sections show at most 12 lines of working
 Swift. Command-line tools show a real recorded session, rendered locally with
 the terminal tokens by the
-[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/skills/github-readme-design/references/renderers.md). Commit the
+[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md). Commit the
 recording and light/dark SVG variants; run `terminal render` and `terminal check`
 locally. Package CI checks the terminal recording against the built executable.
 Use `<picture>` with `prefers-color-scheme`; the dark appearance remains the
@@ -263,7 +263,7 @@ reviewed outcome sentences. It includes every public non-archived organization
 non-fork repository except `.github`. Each catalog row has a 40 px icon, a bold linked
 name, and the outcome sentence, in HTML tables without header rows.
 
-The [github-readme-design renderers](https://github.com/showxu/skills/blob/master/skills/github-readme-design/references/renderers.md)
+The [github-readme-design renderers](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md)
 generate `profile/README.md`
 from this DESIGN and the catalog. Use its pinned Node runtime and dependencies;
 `<toolchain>` below is the selected package's `scripts` directory:
@@ -334,7 +334,7 @@ palette. Both appearances share geometry and typography.
 ## Iconography
 
 Entries under `icons` render repository logos at 1024 px with
-`skills/apple-framework-icon-design` in
+`plugins/product-design/skills/apple-framework-icon-design` in
 [showxu/skills](https://github.com/showxu/skills). Consumers pin the generator to
 a reviewed full commit SHA. Colors are OKLCH. Regenerate after changing
 an entry and replace the owning repository’s `Logo.svg` and `Logo.png`.

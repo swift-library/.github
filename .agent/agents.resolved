@@ -3,7 +3,7 @@
     "chatgpt": {},
     "sections": [
       {
-        "hash": "sha256:80157bc2633ec656485457635214d647a2bc9c297e330d7dfe6e7e42a4ba8de3",
+        "hash": "sha256:2ed8ee7537af763f5487206bae37ab9e6ba40a2ee5f461e1b13a75633d4e8e9c",
         "name": "guide",
         "path": ".agent/instructions/guide.md",
         "source": "."
@@ -18,7 +18,7 @@
     "targets": {
       "AGENTS.md": {
         "agents": ["claude-code", "codex"],
-        "blockHash": "sha256:50dc5dce8633afe39d2a0a422a603019873a80d3243dc4c80dbec948e509f7f8",
+        "blockHash": "sha256:4403c63834e396f108f0691324f96ab4635a033f0dd5b051d23f127b5eb35031",
         "created": false,
         "headingOffset": 0
       }

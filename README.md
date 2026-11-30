@@ -54,7 +54,7 @@ Keep source, versions, compatibility, and validation commands in each package. U
 
 - GitHub Actions for reusable workflow callers
 - actionlint for caller syntax and GitHub CLI for live settings reads
-- The [github-readme-design toolchain](https://github.com/showxu/skills/blob/master/skills/github-readme-design/references/renderers.md) for local rendering and checks
+- The [github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md) for local rendering and checks
 - The compiler, SDK, and platform declarations owned by each consuming package
 
 ## Documentation

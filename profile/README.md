@@ -45,7 +45,7 @@
 <h2>Agent skills</h2>
 
 <table>
-<tr><td><img src="https://raw.githubusercontent.com/swift-library/skills/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="skills icon"></td><td><strong><a href="https://github.com/swift-library/skills">skills</a></strong><br>Build and maintain Swift packages and Apple apps with agent skills in a single plugin.</td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/swift-library/skills/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="skills icon"></td><td><strong><a href="https://github.com/swift-library/skills">skills</a></strong><br>Build and maintain Swift packages and Apple apps with agent skills.</td></tr>
 </table>
 
 <p><a href="https://github.com/showxu">Maintained by @showxu</a></p>
