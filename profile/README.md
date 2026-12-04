@@ -31,6 +31,7 @@
 
 <table>
 <tr><td><img src="https://raw.githubusercontent.com/swift-library/swift-codex/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="swift-codex icon"></td><td><strong><a href="https://github.com/swift-library/swift-codex">swift-codex</a></strong><br>Drive the Codex CLI from Swift through separate exec, App Server, and MCP interfaces.</td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/swift-library/swift-acp/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="swift-acp icon"></td><td><strong><a href="https://github.com/swift-library/swift-acp">swift-acp</a></strong><br>Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/swift-library/swift-appstoreconnect/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="swift-appstoreconnect icon"></td><td><strong><a href="https://github.com/swift-library/swift-appstoreconnect">swift-appstoreconnect</a></strong><br>Build typed App Store Connect integrations and preview CLI writes before confirming them.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/swift-library/swift-json-schema/HEAD/Documentation/Assets/Logo.png" width="40" height="40" alt="swift-json-schema icon"></td><td><strong><a href="https://github.com/swift-library/swift-json-schema">swift-json-schema</a></strong><br>Validate JSON against JSON Schema without losing number precision.</td></tr>
 </table>

@@ -497,6 +497,31 @@ appearances and web sizes derive from these layers and this entry.
       ],
       "glyph_rotation": -45
     },
+    "swift-acp": {
+      "hue": 178,
+      "mode": "deepen",
+      "bands": 3,
+      "texture": "dots",
+      "glyph_rotation": -45,
+      "glyph_scale": 0.33,
+      "custom_glyph": {
+        "style": "stroke",
+        "width": 0.15,
+        "d": "M-0.36 -0.34 H0.72 M0.38 -0.66 L0.72 -0.34 L0.38 -0.02 M0.36 0.34 H-0.72 M-0.38 0.02 L-0.72 0.34 L-0.38 0.66",
+        "dots": [
+          [
+            -0.68,
+            -0.34,
+            0.14
+          ],
+          [
+            0.68,
+            0.34,
+            0.14
+          ]
+        ]
+      }
+    },
     "swift-gyb": {
       "hue": 195,
       "mode": "deepen",
