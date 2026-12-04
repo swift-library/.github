@@ -138,6 +138,14 @@
           "about": "Drive the Codex CLI from Swift through separate exec, App Server, and MCP interfaces."
         },
         {
+          "name": "swift-acp",
+          "outcome": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports.",
+          "icon": "https://raw.githubusercontent.com/swift-library/swift-acp/HEAD/Documentation/Assets/Logo.png",
+          "kind": "library",
+          "title": "swift-acp",
+          "about": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports."
+        },
+        {
           "name": "swift-appstoreconnect",
           "outcome": "Build typed App Store Connect integrations and preview CLI writes before confirming them.",
           "icon": "https://raw.githubusercontent.com/swift-library/swift-appstoreconnect/HEAD/Documentation/Assets/Logo.png",

@@ -107,6 +107,7 @@ including its required checks, signatures and pull-request requirements.
 | `swift-json-schema` | `policy / policy`, `validate / result` |
 | `swift-appstoreconnect` | `policy / policy`, `validate / result` |
 | `swift-interface-distiller` | `policy / policy`, `validate / result` |
+| `swift-acp` | `policy / policy`, `validate / result` |
 
 `swift-codex`'s `result` aggregates the shared validation with its Windows
 product builds and real-binary integration tests.
@@ -581,6 +582,28 @@ record family policy for maintainer review; the shared checker validates the
         "swift",
         "swift-package-manager",
         "symbol-graph"
+      ],
+      "required_checks": [
+        "policy / policy",
+        "validate / result"
+      ],
+      "release_tag_patterns": [
+        "refs/tags/v*"
+      ]
+    },
+    "swift-library/swift-acp": {
+      "default_branch": "master",
+      "description": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports.",
+      "topics": [
+        "acp",
+        "agent-client-protocol",
+        "ai-agents",
+        "ios",
+        "json-rpc",
+        "linux",
+        "macos",
+        "swift",
+        "swift-package-manager"
       ],
       "required_checks": [
         "policy / policy",
