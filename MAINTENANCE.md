@@ -6,8 +6,9 @@ file in the same pull request.
 
 ## Change Flow
 
-1. Work on a branch. Maintainer commits use the owner's name and noreply email
-   and are SSH-signed. Attribution trailers never appear.
+1. Work on a branch. Maintainer commits use the owner's unified noreply
+   identity (`showxu <10173746+showxu@users.noreply.github.com>`) with local
+   SSH signing enabled for convenience. Attribution trailers never appear.
 2. Run the affected repository's declared validation before pushing. This
    repository's local checks are in [Contributing](CONTRIBUTING.md).
 3. Open a pull request against `master`. Its title and commit subjects follow
@@ -26,10 +27,12 @@ file in the same pull request.
 External pull requests and bot-authored changes are welcome. Pull-request
 policy checks the title, added content and added or modified file paths, as
 defined in [shared policy workflow](https://github.com/swift-library/github-workflows#calling-validation-and-policy).
-Default-branch push policy requires
-GitHub-verified commits committed by GitHub or the owner; it does not restrict
-the original author. Dependabot, updater Apps and GitHub Actions may author
-changes. Product names are allowed only through the caller's `allow-terms`.
+Default-branch push policy checks Conventional Commit subjects, attribution
+rules, private paths and optional host-leak rules (`FORBIDDEN_HOSTS` on public
+mirrors). Dependabot, updater Apps and GitHub Actions may author changes.
+Bare AI product names are restricted in PR titles, commit subjects and source
+code (unless listed in `allow-terms`) while permitted in documentation, skills
+and agent configuration files.
 
 ## Repository Scope
 
@@ -39,24 +42,25 @@ and are outside the organization rulesets.
 
 ## Signing
 
-Configure signing locally in each repository, using the owner's registered SSH
-signing key. Do not change global Git configuration:
+Enable local SSH commit and tag signing for convenience using one unified
+noreply identity and SSH signing key on GitHub:
 
 ```sh
-git config user.name showxu
-git config user.email 10173746+showxu@users.noreply.github.com
-git config gpg.format ssh
-git config user.signingkey ~/.ssh/signing_key.pub
-git config commit.gpgsign true
-git config tag.gpgsign true
-git config gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
+git config --global user.name showxu
+git config --global user.email 10173746+showxu@users.noreply.github.com
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/signing_key.pub
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true
+git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 ```
 
-Replace the key and allowed-signers paths with the local signing configuration.
-The allowed-signers file contains the signer's email followed by the SSH public
-key. Register that public key as a signing key on GitHub. Verify commits with
-`git verify-commit HEAD` and tags with `git verify-tag vX.Y.Z`.
-Release tags use the signed annotated format in [Versioning](VERSIONING.md#tags).
+Register that SSH public key as a signing key on each GitHub instance. Commit
+signature verification is not enforced as a blocking ruleset or CI gate so
+web squash merges and cross-instance pushes remain frictionless without leaking
+private host identities. Verify local commits with `git verify-commit HEAD` and
+tags with `git verify-tag X.Y.Z`.
+Release tags use the annotated format in [Versioning](VERSIONING.md#tags).
 
 ## GitHub Settings
 
@@ -76,11 +80,11 @@ Each workflow declares the permissions it needs.
 **Rulesets.** Every public self-owned repository has two active rulesets:
 
 - `default branch` on `~DEFAULT_BRANCH`, with no bypass actors: `deletion`, `non_fast_forward`,
-  `required_signatures`, `pull_request` (squash only, zero approvals, review
-  threads resolved), and `required_status_checks` for the checks below, each
-  bound to GitHub Actions;
-- `Immutable release tags` on `v*` tags, with no bypass actors, as required by
-  [VERSIONING.md](VERSIONING.md#immutable-tags).
+  `pull_request` (squash only, zero approvals, review threads resolved), and
+  `required_status_checks` for the checks below, each bound to GitHub Actions;
+- `Immutable release tags` on both `refs/tags/v*` (historical) and
+  `refs/tags/[0-9]*.[0-9]*.[0-9]*` (bare SemVer) tags, with no bypass actors, as
+  required by [VERSIONING.md](VERSIONING.md#immutable-tags).
 
 These rulesets own branch protection. Legacy branch-protection rules are absent;
 overlapping rules can otherwise retain a branch lock or a different approval
@@ -95,22 +99,11 @@ including its required checks, signatures and pull-request requirements.
 | `swift-library.github.io` | `policy / policy`, `result` |
 | `homebrew-tap` | `policy / policy`, `result` |
 | `swift-sh` | `policy / policy`, `validate / result` |
-| `swift-codex` | `policy / policy`, `result` |
 | `swift-package-template` | `policy / policy`, `validate / result` |
 | `swift-data-writable` | `policy / policy`, `validate / result` |
-| `swift-benchmark` | `policy / policy`, `validate / result` |
 | `swift-redux` | `policy / policy`, `validate / result` |
-| `swift-userdefault` | `policy / policy`, `validate / result` |
 | `swift-gyb` | `policy / policy`, `validate / result` |
 | `swift-semver` | `policy / policy`, `validate / result` |
-| `swift-pdf` | `policy / policy`, `validate / result` |
-| `swift-json-schema` | `policy / policy`, `validate / result` |
-| `swift-appstoreconnect` | `policy / policy`, `validate / result` |
-| `swift-interface-distiller` | `policy / policy`, `validate / result` |
-| `swift-acp` | `policy / policy`, `validate / result` |
-
-`swift-codex`'s `result` aggregates the shared validation with its Windows
-product builds and real-binary integration tests.
 
 `policy / policy` comes from the `policy` job in `source-policy.yml`, which
 includes pull-request title edits. Validation callers run on `opened`,
@@ -131,7 +124,7 @@ name.
 | --- | --- | --- | --- | --- |
 | ChatGPT Codex Connector | actions, contents, issues, pull requests, workflows: write; checks, statuses, metadata: read | All repositories | Managed by OpenAI | None in GitHub |
 
-No Actions secrets or variables exist at organization or repository level.
+Organization Actions variable `FORBIDDEN_HOSTS` is configured in GitHub settings to prevent accidental internal-host leaks; no secrets exist at organization or repository level.
 
 ### Settings declaration
 
@@ -192,9 +185,6 @@ record family policy for maintainer review; the shared checker validates the
           "type": "non_fast_forward"
         },
         {
-          "type": "required_signatures"
-        },
-        {
           "type": "pull_request",
           "parameters": {
             "allowed_merge_methods": [
@@ -228,7 +218,8 @@ record family policy for maintainer review; the shared checker validates the
       "conditions": {
         "ref_name": {
           "include": [
-            "refs/tags/v*"
+            "refs/tags/v*",
+            "refs/tags/[0-9]*.[0-9]*.[0-9]*"
           ],
           "exclude": []
         }
@@ -263,7 +254,8 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/skills": {
@@ -285,7 +277,8 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-library.github.io": {
@@ -303,7 +296,8 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/homebrew-tap": {
@@ -321,7 +315,8 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-sh": {
@@ -341,30 +336,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-codex": {
-      "default_branch": "master",
-      "description": "Drive the Codex CLI from Swift through separate exec, App Server, and MCP interfaces.",
-      "topics": [
-        "ai-agents",
-        "client-library",
-        "codex",
-        "developer-tools",
-        "json-rpc",
-        "jsonl",
-        "mcp",
-        "swift",
-        "swift-package-manager",
-        "websocket"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-package-template": {
@@ -383,7 +356,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-data-writable": {
@@ -403,29 +377,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-benchmark": {
-      "default_branch": "master",
-      "description": "Catch performance regressions beside your tests with JSON baselines and metric budgets.",
-      "topics": [
-        "benchmark",
-        "ci",
-        "instrumentation",
-        "performance",
-        "performance-testing",
-        "profiling",
-        "swift",
-        "swift-package-manager",
-        "swift-testing"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-redux": {
@@ -445,27 +398,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-userdefault": {
-      "default_branch": "master",
-      "description": "Persist primitives, raw-value enums, and Codable models through one UserDefaults property wrapper.",
-      "topics": [
-        "codable",
-        "persistence",
-        "preferences",
-        "property-wrapper",
-        "swift",
-        "swift-package-manager",
-        "userdefaults"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-gyb": {
@@ -485,7 +419,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/swift-semver": {
@@ -504,113 +439,8 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-pdf": {
-      "default_branch": "master",
-      "description": "Build PDF viewers in SwiftUI with search, page overlays, and navigation driven by your controls.",
-      "topics": [
-        "document-viewer",
-        "ios",
-        "macos",
-        "pdf",
-        "pdfkit",
-        "swift",
-        "swift-package-manager",
-        "swiftui"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-json-schema": {
-      "default_branch": "master",
-      "description": "Validate JSON against JSON Schema without losing number precision.",
-      "topics": [
-        "cli",
-        "json",
-        "json-schema",
-        "serialization",
-        "swift",
-        "swift-package-manager",
-        "validation"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-appstoreconnect": {
-      "default_branch": "master",
-      "description": "Build typed App Store Connect integrations and preview CLI writes before confirming them.",
-      "topics": [
-        "app-store",
-        "app-store-connect",
-        "cli",
-        "code-signing",
-        "openapi",
-        "swift",
-        "swift-package-manager",
-        "testflight"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-interface-distiller": {
-      "default_branch": "master",
-      "description": "Distill a Swift package to its public API: a compact interface to read, snapshots to query and diff.",
-      "topics": [
-        "ai-agents",
-        "api-diff",
-        "api-documentation",
-        "cli",
-        "developer-tools",
-        "public-api",
-        "swift",
-        "swift-package-manager",
-        "symbol-graph"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
-      ]
-    },
-    "swift-library/swift-acp": {
-      "default_branch": "master",
-      "description": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports.",
-      "topics": [
-        "acp",
-        "agent-client-protocol",
-        "ai-agents",
-        "ios",
-        "json-rpc",
-        "linux",
-        "macos",
-        "swift",
-        "swift-package-manager"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
     "swift-library/github-workflows": {
@@ -622,14 +452,17 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*"
+        "refs/tags/v*",
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     }
   },
   "legacy_branch_protection": null,
   "organization_actions": {
     "secrets": [],
-    "variables": {}
+    "variables": {
+      "FORBIDDEN_HOSTS": "configured in GitHub organization Actions variables"
+    }
   },
   "repository_actions": {
     "secrets": [],
@@ -677,7 +510,7 @@ for validation and publication steps.
 
 New packages are created from `swift-package-template`, which is published
 one way from its producers. The paths declared below are generated from each
-producer's latest `vMAJOR.MINOR.PATCH` release; the template owns the rest of
+producer's latest `[v]MAJOR.MINOR.PATCH` release; the template owns the rest of
 its files, including `Package.swift`, `Sources`, `Tests`, `VERSION` and
 `CHANGELOG.md`.
 

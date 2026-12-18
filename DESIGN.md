@@ -350,21 +350,6 @@ appearances and web sizes derive from these layers and this entry.
 ```json
 {
   "icons": {
-    "swift-userdefault": {
-      "hue": 10,
-      "face_colors": [
-        "oklch(0.72 0.18 8)",
-        "oklch(0.64 0.21 14)"
-      ],
-      "band_colors": [
-        "oklch(0.63 0.21 16)",
-        "oklch(0.7 0.19 10)",
-        "oklch(0.77 0.15 4)"
-      ],
-      "glyph": "toggle",
-      "texture": "dots",
-      "glyph_rotation": -45
-    },
     "swift-library": {
       "hue": 40,
       "bands": 4,
@@ -382,49 +367,6 @@ appearances and web sizes derive from these layers and this entry.
       "texture": "dots",
       "glyph_rotation": 0
     },
-    "swift-benchmark": {
-      "hue": 40,
-      "texture": "grid",
-      "face_colors": [
-        "oklch(0.78 0.14 52)",
-        "oklch(0.68 0.19 34)"
-      ],
-      "band_colors": [
-        "oklch(0.66 0.18 33)",
-        "oklch(0.5 0.012 50)",
-        "oklch(0.37 0.01 50)"
-      ],
-      "objects": [
-        {
-          "kind": "cube",
-          "x": 0.04,
-          "y": 0.3,
-          "s": 0.07,
-          "h": 0.14
-        },
-        {
-          "kind": "cube",
-          "x": 0.04,
-          "y": 0.1,
-          "s": 0.07,
-          "h": 0.24
-        },
-        {
-          "kind": "cube",
-          "x": 0.04,
-          "y": -0.1,
-          "s": 0.07,
-          "h": 0.36
-        },
-        {
-          "kind": "cube",
-          "x": 0.04,
-          "y": -0.3,
-          "s": 0.07,
-          "h": 0.5
-        }
-      ]
-    },
     "swift-package-template": {
       "hue": 58,
       "mode": "deepen",
@@ -441,34 +383,6 @@ appearances and web sizes derive from these layers and this entry.
       "glyph": "mug",
       "texture": "dots",
       "glyph_rotation": -45
-    },
-    "swift-appstoreconnect": {
-      "hue": 106,
-      "mode": "deepen",
-      "bands": 3,
-      "texture": "dots",
-      "glyph_rotation": -45,
-      "glyph_scale": 0.32,
-      "custom_glyph": {
-        "style": "stroke",
-        "width": 0.15,
-        "d": "M-0.38 -0.48 H0.16 Q0.58 -0.48 0.58 -0.06 V0.36 M-0.62 -0.26 V0.10 Q-0.62 0.50 -0.22 0.50 H0.16",
-        "rects": [
-          [
-            -0.88,
-            -0.82,
-            0.58,
-            0.58
-          ],
-          [
-            0.28,
-            0.2,
-            0.58,
-            0.58
-          ]
-        ],
-        "round": 0.12
-      }
     },
     "swift-semver": {
       "hue": 128,
@@ -496,31 +410,6 @@ appearances and web sizes derive from these layers and this entry.
         "oklch(0.56 0.12 160)"
       ],
       "glyph_rotation": -45
-    },
-    "swift-acp": {
-      "hue": 178,
-      "mode": "deepen",
-      "bands": 3,
-      "texture": "dots",
-      "glyph_rotation": -45,
-      "glyph_scale": 0.33,
-      "custom_glyph": {
-        "style": "stroke",
-        "width": 0.15,
-        "d": "M-0.36 -0.34 H0.72 M0.38 -0.66 L0.72 -0.34 L0.38 -0.02 M0.36 0.34 H-0.72 M-0.38 0.02 L-0.72 0.34 L-0.38 0.66",
-        "dots": [
-          [
-            -0.68,
-            -0.34,
-            0.14
-          ],
-          [
-            0.68,
-            0.34,
-            0.14
-          ]
-        ]
-      }
     },
     "swift-gyb": {
       "hue": 195,
@@ -551,46 +440,6 @@ appearances and web sizes derive from these layers and this entry.
       "texture": "constellation",
       "glyph_rotation": -45
     },
-    "swift-codex": {
-      "hue": 272,
-      "bands": 3,
-      "glyph": "prompt",
-      "texture": "constellation",
-      "glyph_rotation": -45,
-      "face_colors": [
-        "oklch(0.76 0.13 290)",
-        "oklch(0.6 0.19 272)"
-      ],
-      "band_colors": [
-        "oklch(0.64 0.17 272)",
-        "oklch(0.7 0.15 282)",
-        "oklch(0.76 0.13 292)"
-      ]
-    },
-    "swift-json-schema": {
-      "hue": 292,
-      "mode": "glow",
-      "bands": 3,
-      "texture": "grid",
-      "texture_opacity": 0.16,
-      "face_colors": [
-        "oklch(0.6 0.17 296)",
-        "oklch(0.48 0.17 291)"
-      ],
-      "band_colors": [
-        "oklch(0.48 0.17 292)",
-        "oklch(0.57 0.19 292)",
-        "oklch(0.66 0.17 292)"
-      ],
-      "glyph_rotation": -45,
-      "glyph_scale": 0.32,
-      "custom_glyph": {
-        "style": "stroke",
-        "width": 0.16,
-        "d": "M-0.44 -0.76 H-0.62 Q-0.78 -0.76 -0.78 -0.52 V-0.22 Q-0.78 0 -0.98 0 Q-0.78 0 -0.78 0.22 V0.52 Q-0.78 0.76 -0.62 0.76 H-0.44 M0.44 -0.76 H0.62 Q0.78 -0.76 0.78 -0.52 V-0.22 Q0.78 0 0.98 0 Q0.78 0 0.78 0.22 V0.52 Q0.78 0.76 0.62 0.76 H0.44",
-        "extra": "M-0.28 0.02 L-0.06 0.24 L0.34 -0.24"
-      }
-    },
     "swift-redux": {
       "hue": 312,
       "face_colors": [
@@ -607,44 +456,6 @@ appearances and web sizes derive from these layers and this entry.
       "glyph_color": "oklch(0.6 0.18 314)",
       "glyph_side": "oklch(0.46 0.15 308)",
       "texture": "none"
-    },
-    "swift-pdf": {
-      "hue": 338,
-      "mode": "deepen",
-      "bands": 3,
-      "texture": "lines",
-      "glyph_rotation": -45,
-      "glyph_scale": 0.33,
-      "drift": 0,
-      "vivid": 1.1,
-      "custom_glyph": {
-        "style": "stroke",
-        "width": 0.14,
-        "d": "M-0.58 -0.86 H0.22 L0.60 -0.48 V0.86 H-0.58 Z M0.22 -0.86 V-0.48 H0.60 M-0.32 -0.10 H0.34 M-0.32 0.20 H0.34 M-0.32 0.50 H0.10"
-      }
-    },
-    "swift-interface-distiller": {
-      "hue": 214,
-      "mode": "glow",
-      "bands": 3,
-      "texture": "grid",
-      "glyph_rotation": -45,
-      "face_colors": [
-        "oklch(0.60 0.12 214)",
-        "oklch(0.49 0.10 214)"
-      ],
-      "band_colors": [
-        "oklch(0.53 0.12 214)",
-        "oklch(0.62 0.15 214)",
-        "oklch(0.71 0.16 214)"
-      ],
-      "glyph_scale": 0.34,
-      "custom_glyph": {
-        "style": "stroke",
-        "width": 0.13,
-        "d": "M-0.20 -0.82 H0.20 V-0.37 L0.76 0.64 Q0.84 0.80 0.64 0.80 H-0.64 Q-0.84 0.80 -0.76 0.64 L-0.20 -0.37 Z M-0.30 -0.82 H0.30",
-        "extra": "M-0.57 0.30 H0.57 M0.19 -0.02 H0.38 M0.39 0.57 H0.67"
-      }
     }
   },
   "app_icons": {
