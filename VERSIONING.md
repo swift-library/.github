@@ -12,9 +12,11 @@ the rules below are shared. Repository scope and default branches follow
 
 - Each repository releases independently under
   [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
-- Tags are written `vMAJOR.MINOR.PATCH`. Pre-releases append `-alpha.N`,
-  `-beta.N` or `-rc.N`, with N starting at 1.
-- Tags are signed annotated tags with the message `<repository> X.Y.Z`.
+- Tags are written `MAJOR.MINOR.PATCH` (bare SemVer, aligning with the SwiftPM
+  ecosystem). Pre-releases append `-alpha.N`, `-beta.N` or `-rc.N`, with N
+  starting at 1.
+- Tags are annotated (SSH-signed when configured) with the message
+  `<repository> X.Y.Z`.
 
 ## When to release
 
@@ -106,13 +108,14 @@ major's removals beforehand.
 2. Open a Conventional Commit-titled pull request. After required checks pass
    and review threads are resolved, squash-merge its exact reviewed head as
    described in [Maintenance](MAINTENANCE.md#change-flow).
-3. Check out the accepted merge commit and create its signed annotated tag:
-   `git tag -s vX.Y.Z -m "<repository> X.Y.Z"`. Push it with
-   `git push origin vX.Y.Z`.
-4. Swift packages call the shared `swift-package.yml` workflow to validate the
-   tagged commit, then call `swift-package-release.yml` to verify the accepted
-   commit, signed annotated tag, version declaration and changelog entry and
-   publish the release notes. The
+3. Check out the accepted merge commit and create its annotated release tag
+   (signed when configured):
+   `git tag -s X.Y.Z -m "<repository> X.Y.Z"`. Push it with
+   `git push origin X.Y.Z`.
+4. Swift packages call the shared `swift-package.yml` workflow (with
+   `full_validation: true`) to validate the tagged commit, then call
+   `swift-package-release.yml` to verify the accepted commit, annotated tag,
+   version declaration and changelog entry and publish the release notes. The
    [github-workflows README](https://github.com/swift-library/github-workflows#calling-release)
    defines the caller. Other repositories publish as their release reference
    describes.
@@ -121,7 +124,7 @@ major's removals beforehand.
 
 During 0.x, depend on swift-library packages with `.upToNextMinor(from:)`.
 When a swift-library package adopts a breaking minor of another one, it raises
-its own pin in the same change; for example, swift-userdefault pins swift-gyb.
+its own pin in the same change; for example, swift-sh pins swift-semver.
 
 ## Platforms and toolchains
 
@@ -157,8 +160,9 @@ and test data keep their own notices.
 
 ## Immutable tags
 
-- Published `v*` tags are never moved or deleted. Repository rulesets block
-  tag updates and deletion without bypass actors.
+- Published bare SemVer tags (`[0-9]*.[0-9]*.[0-9]*`) are never moved or
+  deleted. Repository rulesets block tag updates and deletion without bypass
+  actors.
 - Published history is not rewritten. An exposed credential is rotated;
   rewriting history does not revoke a credential or remove existing copies.
 - A tagged mistake is fixed by a new patch release. A candidate that failed
@@ -168,10 +172,10 @@ and test data keep their own notices.
 
 ## Acceptance
 
-Acceptance is a signed annotated tag on a commit whose shared validation passed,
-with a consistent version declaration and changelog entry. The tag identifies
-that accepted source. A changed source revision or validation configuration
-requires fresh validation.
+Acceptance is an annotated release tag (signed when configured) on a commit
+whose full shared validation passed, with a consistent version declaration and
+changelog entry. The tag identifies that accepted source. A changed source
+revision or validation configuration requires fresh validation.
 
 The shared Swift package workflows run validation with read-only repository
 permissions and publication as a separate job with scoped contents write

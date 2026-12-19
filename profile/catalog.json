@@ -32,28 +32,12 @@
       "title": "Ship and maintain packages",
       "repositories": [
         {
-          "name": "swift-interface-distiller",
-          "outcome": "Distill a Swift package to its public API: a compact interface to read, snapshots to query and diff.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-interface-distiller/HEAD/Documentation/Assets/Logo.png",
-          "kind": "tool",
-          "title": "swift-interface-distiller",
-          "about": "Distill a Swift package to its public API: a compact interface to read, snapshots to query and diff."
-        },
-        {
           "name": "swift-semver",
           "outcome": "Parse, compare, constrain, and increment SemVer 2.0.0 versions using only the Swift standard library.",
           "icon": "https://raw.githubusercontent.com/swift-library/swift-semver/HEAD/Documentation/Assets/Logo.png",
           "kind": "library",
           "title": "swift-semver",
           "about": "Parse, compare, constrain, and increment SemVer 2.0.0 versions using only the Swift standard library."
-        },
-        {
-          "name": "swift-benchmark",
-          "outcome": "Catch performance regressions beside your tests with JSON baselines and metric budgets.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-benchmark/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-benchmark",
-          "about": "Catch performance regressions beside your tests with JSON baselines and metric budgets."
         },
         {
           "name": "swift-gyb",
@@ -101,65 +85,12 @@
           "about": "Insert, delete, and reorder SwiftData query results through a projected collection."
         },
         {
-          "name": "swift-userdefault",
-          "outcome": "Persist primitives, raw-value enums, and Codable models through one UserDefaults property wrapper.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-userdefault/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-userdefault",
-          "about": "Persist primitives, raw-value enums, and Codable models through one UserDefaults property wrapper."
-        },
-        {
           "name": "swift-redux",
           "outcome": "Manage unidirectional app state with one store, reducers, middleware, and live subscriptions.",
           "icon": "https://raw.githubusercontent.com/swift-library/swift-redux/HEAD/Documentation/Assets/Logo.png",
           "kind": "library",
           "title": "swift-redux",
           "about": "Manage unidirectional app state with one store, reducers, middleware, and live subscriptions."
-        },
-        {
-          "name": "swift-pdf",
-          "outcome": "Build PDF viewers in SwiftUI with search, page overlays, and navigation driven by your controls.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-pdf/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-pdf",
-          "about": "Build PDF viewers in SwiftUI with search, page overlays, and navigation driven by your controls."
-        }
-      ]
-    },
-    {
-      "title": "Services and AI",
-      "repositories": [
-        {
-          "name": "swift-codex",
-          "outcome": "Drive the Codex CLI from Swift through separate exec, App Server, and MCP interfaces.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-codex/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-codex",
-          "about": "Drive the Codex CLI from Swift through separate exec, App Server, and MCP interfaces."
-        },
-        {
-          "name": "swift-acp",
-          "outcome": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-acp/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-acp",
-          "about": "Build Agent Client Protocol clients and agents in Swift with typed v1 JSON-RPC and stdio transports."
-        },
-        {
-          "name": "swift-appstoreconnect",
-          "outcome": "Build typed App Store Connect integrations and preview CLI writes before confirming them.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-appstoreconnect/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-appstoreconnect",
-          "about": "Build typed App Store Connect integrations and preview CLI writes before confirming them."
-        },
-        {
-          "name": "swift-json-schema",
-          "outcome": "Validate JSON against JSON Schema without losing number precision.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-json-schema/HEAD/Documentation/Assets/Logo.png",
-          "kind": "library",
-          "title": "swift-json-schema",
-          "about": "Validate JSON against JSON Schema without losing number precision."
         }
       ]
     },

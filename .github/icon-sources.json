@@ -1,17 +1,7 @@
 [
   {
-    "repository": "swift-library/swift-userdefault",
-    "icon": "swift-userdefault",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
     "repository": "swift-library/.github",
     "icon": "swift-library",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
-    "repository": "swift-library/swift-benchmark",
-    "icon": "swift-benchmark",
     "path": "Documentation/Assets/Logo.svg"
   },
   {
@@ -22,11 +12,6 @@
   {
     "repository": "swift-library/homebrew-tap",
     "icon": "homebrew-tap",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
-    "repository": "swift-library/swift-appstoreconnect",
-    "icon": "swift-appstoreconnect",
     "path": "Documentation/Assets/Logo.svg"
   },
   {
@@ -55,28 +40,8 @@
     "path": "Documentation/Assets/Logo.svg"
   },
   {
-    "repository": "swift-library/swift-codex",
-    "icon": "swift-codex",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
-    "repository": "swift-library/swift-json-schema",
-    "icon": "swift-json-schema",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
     "repository": "swift-library/swift-redux",
     "icon": "swift-redux",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
-    "repository": "swift-library/swift-pdf",
-    "icon": "swift-pdf",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
-    "repository": "swift-library/swift-interface-distiller",
-    "icon": "swift-interface-distiller",
     "path": "Documentation/Assets/Logo.svg"
   }
 ]
