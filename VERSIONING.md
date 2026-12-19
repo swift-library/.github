@@ -14,7 +14,7 @@ the rules below are shared. Repository scope and default branches follow
   [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - Tags are written `MAJOR.MINOR.PATCH` (bare SemVer, aligning with the SwiftPM
   ecosystem). Pre-releases append `-alpha.N`, `-beta.N` or `-rc.N`, with N
-  starting at 1. Previously published `vMAJOR.MINOR.PATCH` tags remain immutable.
+  starting at 1.
 - Tags are annotated (SSH-signed when configured) with the message
   `<repository> X.Y.Z`.
 
@@ -160,9 +160,9 @@ and test data keep their own notices.
 
 ## Immutable tags
 
-- Published bare SemVer tags (`[0-9]*.[0-9]*.[0-9]*`) and historical `v*` tags
-  are never moved or deleted. Repository rulesets block tag updates and deletion
-  without bypass actors.
+- Published bare SemVer tags (`[0-9]*.[0-9]*.[0-9]*`) are never moved or
+  deleted. Repository rulesets block tag updates and deletion without bypass
+  actors.
 - Published history is not rewritten. An exposed credential is rotated;
   rewriting history does not revoke a credential or remove existing copies.
 - A tagged mistake is fixed by a new patch release. A candidate that failed

@@ -79,12 +79,13 @@ Each workflow declares the permissions it needs.
 
 **Rulesets.** Every public self-owned repository has two active rulesets:
 
-- `default branch` on `~DEFAULT_BRANCH`, with no bypass actors: `deletion`, `non_fast_forward`,
+- `default branch` on `~DEFAULT_BRANCH`, with `OrganizationAdmin` (`always`)
+  bypass for locally verified fast-forward updates and cross-instance
+  promotions (never force-pushing `master`): `deletion`, `non_fast_forward`,
   `pull_request` (squash only, zero approvals, review threads resolved), and
   `required_status_checks` for the checks below, each bound to GitHub Actions;
-- `Immutable release tags` on both `refs/tags/v*` (historical) and
-  `refs/tags/[0-9]*.[0-9]*.[0-9]*` (bare SemVer) tags, with no bypass actors, as
-  required by [VERSIONING.md](VERSIONING.md#immutable-tags).
+- `Immutable release tags` on bare SemVer `refs/tags/[0-9]*.[0-9]*.[0-9]*` tags,
+  with no bypass actors, as required by [VERSIONING.md](VERSIONING.md#immutable-tags).
 
 These rulesets own branch protection. Legacy branch-protection rules are absent;
 overlapping rules can otherwise retain a branch lock or a different approval
@@ -168,7 +169,13 @@ record family policy for maintainer review; the shared checker validates the
       "name": "default branch",
       "target": "branch",
       "enforcement": "active",
-      "bypass_actors": [],
+      "bypass_actors": [
+        {
+          "actor_id": null,
+          "actor_type": "OrganizationAdmin",
+          "bypass_mode": "always"
+        }
+      ],
       "conditions": {
         "ref_name": {
           "include": [
@@ -218,7 +225,6 @@ record family policy for maintainer review; the shared checker validates the
       "conditions": {
         "ref_name": {
           "include": [
-            "refs/tags/v*",
             "refs/tags/[0-9]*.[0-9]*.[0-9]*"
           ],
           "exclude": []
@@ -254,7 +260,6 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -277,7 +282,6 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -296,7 +300,6 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -315,7 +318,6 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -336,7 +338,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -356,7 +357,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -377,7 +377,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -398,7 +397,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -419,7 +417,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -439,7 +436,6 @@ record family policy for maintainer review; the shared checker validates the
         "validate / result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
@@ -452,7 +448,6 @@ record family policy for maintainer review; the shared checker validates the
         "result"
       ],
       "release_tag_patterns": [
-        "refs/tags/v*",
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     }
