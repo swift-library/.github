@@ -28,8 +28,8 @@ External pull requests and bot-authored changes are welcome. Pull-request
 policy checks the title, added content and added or modified file paths, as
 defined in [shared policy workflow](https://github.com/swift-library/github-workflows#calling-validation-and-policy).
 Default-branch push policy checks Conventional Commit subjects, attribution
-rules, private paths and optional host-leak rules (`FORBIDDEN_HOSTS` on public
-mirrors). Dependabot, updater Apps and GitHub Actions may author changes.
+rules and private paths. Dependabot, updater Apps and GitHub Actions may author
+changes.
 Bare AI product names are restricted in PR titles, commit subjects and source
 code (unless listed in `allow-terms`) while permitted in documentation, skills
 and agent configuration files.
@@ -125,7 +125,7 @@ name.
 | --- | --- | --- | --- | --- |
 | ChatGPT Codex Connector | actions, contents, issues, pull requests, workflows: write; checks, statuses, metadata: read | All repositories | Managed by OpenAI | None in GitHub |
 
-Organization Actions variable `FORBIDDEN_HOSTS` is configured in GitHub settings to prevent accidental internal-host leaks; no secrets exist at organization or repository level.
+No secrets or variables exist at organization or repository level.
 
 ### Settings declaration
 
@@ -455,9 +455,7 @@ record family policy for maintainer review; the shared checker validates the
   "legacy_branch_protection": null,
   "organization_actions": {
     "secrets": [],
-    "variables": {
-      "FORBIDDEN_HOSTS": "configured in GitHub organization Actions variables"
-    }
+    "variables": {}
   },
   "repository_actions": {
     "secrets": [],
