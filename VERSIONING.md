@@ -126,6 +126,17 @@ During 0.x, depend on swift-library packages with `.upToNextMinor(from:)`.
 When a swift-library package adopts a breaking minor of another one, it raises
 its own pin in the same change; for example, swift-sh pins swift-semver.
 
+For organization-maintained upstream forks (see
+[Upstream Forks](MAINTENANCE.md#upstream-forks)):
+
+- Pin an unreleased fork checkout by its full commit `revision:`.
+- Pin a tagged fork snapshot with `exact:` rather than an upstream SemVer
+  range.
+- Derive fork snapshot tags from the upstream tag and a fork revision; keep
+  published fork tags immutable and preserve commits pinned by consumers.
+- Replace any local path dependency inside a fork before tagging or publishing
+  a remote-consumable snapshot.
+
 ## Platforms and toolchains
 
 These rules apply to Swift packages.

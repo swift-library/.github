@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "template": "swift-library/swift-package-template",
+  "generators": [
+    {
+      "repository": "swift-library/skills",
+      "command": [
+        "python3", "-B", "plugins/swift-lang-pm/skills/swiftpm-docs/scripts/export_profile.py",
+        "--profile", "minimal",
+        "--package-root", "{template}", "--output", "{output}",
+        "--set", "repo-name=swift-package-template",
+        "--set", "package-name=swift-package-template"
+      ],
+      "files": {
+        "AGENTS.md": "AGENTS.md",
+        "README.md": "README.md",
+        "CONTRIBUTING.md": "CONTRIBUTING.md",
+        "Documentation/README.md": "Documentation/README.md",
+        "Documentation/Architecture/README.md": "Documentation/Architecture/README.md",
+        "Documentation/Reference/Release.md": "Documentation/Reference/Release.md"
+      }
+    },
+    {
+      "repository": "showxu/skills",
+      "command": [
+        "python3", "-B", "plugins/product-design/skills/apple-framework-icon-design/scripts/design_icons.py",
+        "{declaration}/DESIGN.md", "--out", "{output}",
+        "--name", "swift-package-template", "--png"
+      ],
+      "files": {
+        "Documentation/Assets/Logo.svg": "swift-package-template.svg",
+        "Documentation/Assets/Logo.png": "swift-package-template.png"
+      }
+    }
+  ]
+}
