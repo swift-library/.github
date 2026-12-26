@@ -170,8 +170,8 @@ under the SIL Open Font License 1.1 (`.github/design/fonts/Inter-OFL.txt`).
 
 Terminal sessions are set in Google Sans Code with its `MONO` axis on, at 14 px,
 so output keeps its column grid. Their lettering is converted to glyph outlines
-from `.github/design/fonts/GoogleSansCode[MONO,wght].ttf`, the same file the
-agents-tools and skill-cli organizations use: Google Sans Code v7.001 from the
+from `.github/design/fonts/GoogleSansCode[MONO,wght].ttf`: Google Sans Code
+v7.001 from the
 [googlefonts/googlesans-code](https://github.com/googlefonts/googlesans-code)
 release archive (SHA-256
 `eebba2a438882396e8530cad6d6cb80182b0afb6e9e0ad07b7340359a53ba2e9`), licensed
@@ -208,7 +208,7 @@ sentences. Put details, measurements, scope, and limits in Documentation and
 link to them. Library Quick look sections show at most 12 lines of working
 Swift. Command-line tools show a real recorded session, rendered locally with
 the terminal tokens by the
-[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md). Commit the
+presentation toolchain. Commit the
 recording and light/dark SVG variants; run `terminal render` and `terminal check`
 locally. Package CI checks the terminal recording against the built executable.
 Use `<picture>` with `prefers-color-scheme`; the dark appearance remains the
@@ -263,7 +263,7 @@ reviewed outcome sentences. It includes every public non-archived organization
 non-fork repository except `.github`. Each catalog row has a 40 px icon, a bold linked
 name, and the outcome sentence, in HTML tables without header rows.
 
-The [github-readme-design renderers](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md)
+The presentation renderers
 generate `profile/README.md`
 from this DESIGN and the catalog. Use its pinned Node runtime and dependencies;
 `<toolchain>` below is the selected package's `scripts` directory:

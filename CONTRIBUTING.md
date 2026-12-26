@@ -16,7 +16,7 @@ Run the affected repository's declared checks before pushing and include the
 results in the pull request. Here, run `actionlint`, `git diff --check` and
 check relative Markdown links. Render the profile, social previews and terminal
 SVGs locally with the
-[github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md).
+presentation toolchain.
 Use its `profile check`, `social-preview check` and `terminal check` commands
 for the outputs you change; [DESIGN.md](DESIGN.md#organization-profile-and-catalog)
 shows the profile commands. CI checks organization membership and About text

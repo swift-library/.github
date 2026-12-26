@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   organization:
-    uses: swift-library/github-workflows/.github/workflows/organization.yml@58f0a8c144fff39f819a91a2e459f4b290585d77
+    uses: swift-library/github-workflows/.github/workflows/organization.yml@99e86dba7d2d69b8a002efc72a06420b4d02ce8f
     with:
       organization: swift-library
       declaration-repository: ${{ github.repository }}

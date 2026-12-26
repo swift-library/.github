@@ -19,13 +19,13 @@ validation remain in each package.
   Package adoption belongs in [CONTRIBUTING.md](CONTRIBUTING.md#new-packages);
   workflow interfaces belong in the
   [github-workflows README](https://github.com/swift-library/github-workflows#readme).
-- `.agent/instructions/shared/` holds the instruction units member packages
+- `.agents/instructions/shared/` holds the instruction units member packages
   install. A change there reaches a package when that package regenerates its
   `AGENTS.md`; state only rules that hold for every member package.
 - Keep thin callers in `.github/workflows` and variable values in
   package-owned configuration.
 - Render presentation assets locally with the
-  [github-readme-design toolchain](https://github.com/showxu/skills/blob/master/plugins/core/skills/github-readme-design/references/renderers.md).
+  presentation toolchain.
 
 ## Validation
 

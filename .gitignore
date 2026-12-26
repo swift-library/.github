@@ -1,6 +1,6 @@
 /.build/
 __pycache__/
 /.agent/*
-!/.agent/instructions/
-!/.agent/agents.yaml
-!/.agent/agents.resolved
+
+facet.local.yaml
+/.agents/.facet/
