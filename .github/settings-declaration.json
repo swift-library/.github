@@ -290,6 +290,47 @@
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
+    "swift-library/swift-yaml": {
+      "default_branch": "master",
+      "description": "Parse, query, and edit UTF-8 YAML 1.2.2 in Swift while preserving comments, layout, and byte spans.",
+      "topics": [
+        "codable",
+        "parser",
+        "round-trip",
+        "serialization",
+        "swift",
+        "swift-package-manager",
+        "syntax-tree",
+        "yaml"
+      ],
+      "required_checks": [
+        "policy / policy",
+        "validate / result"
+      ],
+      "release_tag_patterns": [
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
+      ]
+    },
+    "swift-library/swift-toml": {
+      "default_branch": "master",
+      "description": "Parse, edit, and encode TOML 1.1.0 documents in pure Swift while preserving comments and formatting.",
+      "topics": [
+        "codable",
+        "round-trip",
+        "swift",
+        "swift-package-manager",
+        "syntax-tree",
+        "toml",
+        "toml-parser"
+      ],
+      "required_checks": [
+        "policy / policy",
+        "validate / result"
+      ],
+      "release_tag_patterns": [
+        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
+      ]
+    },
     "swift-library/github-workflows": {
       "default_branch": "master",
       "description": "Shared GitHub Actions workflows and checks for swift-library repositories.",

@@ -456,6 +456,65 @@ appearances and web sizes derive from these layers and this entry.
       "glyph_color": "oklch(0.6 0.18 314)",
       "glyph_side": "oklch(0.46 0.15 308)",
       "texture": "none"
+    },
+    "swift-yaml": {
+      "hue": 262,
+      "mode": "glow",
+      "bands": 3,
+      "texture": "grid",
+      "texture_opacity": 0.15,
+      "face_colors": [
+        "oklch(0.56 0.20 264)",
+        "oklch(0.45 0.21 260)"
+      ],
+      "band_colors": [
+        "oklch(0.46 0.20 262)",
+        "oklch(0.55 0.21 262)",
+        "oklch(0.65 0.18 262)"
+      ],
+      "glyph_rotation": -45,
+      "glyph_scale": 0.33,
+      "custom_glyph": {
+        "style": "stroke",
+        "width": 0.16,
+        "d": "M-0.62 -0.44 H0.56 M-0.06 0.00 H0.66 M0.22 0.44 H0.66",
+        "dots": [
+          [
+            -0.38,
+            0.0,
+            0.11
+          ],
+          [
+            -0.1,
+            0.44,
+            0.11
+          ]
+        ]
+      }
+    },
+    "swift-toml": {
+      "hue": 252,
+      "mode": "glow",
+      "bands": 3,
+      "texture": "lines",
+      "texture_opacity": 0.15,
+      "face_colors": [
+        "oklch(0.58 0.19 256)",
+        "oklch(0.46 0.19 250)"
+      ],
+      "band_colors": [
+        "oklch(0.48 0.19 252)",
+        "oklch(0.57 0.20 252)",
+        "oklch(0.66 0.18 252)"
+      ],
+      "glyph_rotation": -45,
+      "glyph_scale": 0.33,
+      "custom_glyph": {
+        "style": "stroke",
+        "width": 0.16,
+        "d": "M-0.44 -0.74 H-0.80 V0.74 H-0.44 M0.44 -0.74 H0.80 V0.74 H0.44",
+        "extra": "M-0.30 -0.20 H0.30 M-0.30 0.20 H0.30"
+      }
     }
   },
   "app_icons": {

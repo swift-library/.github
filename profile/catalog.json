@@ -40,6 +40,22 @@
           "about": "Parse, compare, constrain, and increment SemVer 2.0.0 versions using only the Swift standard library."
         },
         {
+          "name": "swift-yaml",
+          "outcome": "Parse, query, and edit UTF-8 YAML 1.2.2 in Swift while preserving comments, layout, and byte spans.",
+          "icon": "https://raw.githubusercontent.com/swift-library/swift-yaml/HEAD/Documentation/Assets/Logo.png",
+          "kind": "library",
+          "title": "swift-yaml",
+          "about": "Parse, query, and edit UTF-8 YAML 1.2.2 in Swift while preserving comments, layout, and byte spans."
+        },
+        {
+          "name": "swift-toml",
+          "outcome": "Parse, edit, and encode TOML 1.1.0 documents in pure Swift while preserving comments and formatting.",
+          "icon": "https://raw.githubusercontent.com/swift-library/swift-toml/HEAD/Documentation/Assets/Logo.png",
+          "kind": "library",
+          "title": "swift-toml",
+          "about": "Parse, edit, and encode TOML 1.1.0 documents in pure Swift while preserving comments and formatting."
+        },
+        {
           "name": "swift-gyb",
           "outcome": "Generate Swift sources and resource files from Python templates during SwiftPM builds.",
           "icon": "https://raw.githubusercontent.com/swift-library/swift-gyb/HEAD/Documentation/Assets/Logo.png",

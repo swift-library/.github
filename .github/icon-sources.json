@@ -43,5 +43,15 @@
     "repository": "swift-library/swift-redux",
     "icon": "swift-redux",
     "path": "Documentation/Assets/Logo.svg"
+  },
+  {
+    "repository": "swift-library/swift-yaml",
+    "icon": "swift-yaml",
+    "path": "Documentation/Assets/Logo.svg"
+  },
+  {
+    "repository": "swift-library/swift-toml",
+    "icon": "swift-toml",
+    "path": "Documentation/Assets/Logo.svg"
   }
 ]
