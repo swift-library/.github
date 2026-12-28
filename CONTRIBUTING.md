@@ -47,8 +47,7 @@ Create a repository from
 and follow its identity setup. Declare package validation in
 `.github/swift-package.json` and release metadata in `.github/release.json`.
 Use the [github-workflows README](https://github.com/swift-library/github-workflows#readme)
-for the job catalog, caller interfaces and pinning, and the
-[shared CI contract](https://github.com/swift-library/skills/blob/master/plugins/swift-lang-pm/skills/swiftpm-github-release/references/shared-ci.md)
-for package requirements. Declare exactly `policy / policy` and
+for the job catalog, caller interfaces, package requirements and pinning.
+Declare exactly `policy / policy` and
 `validate / result` as required checks, and add the repository to the
 [maintenance declaration](MAINTENANCE.md#settings-declaration) and profile catalog.

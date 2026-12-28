@@ -35,11 +35,6 @@
     "path": "Documentation/Assets/Logo.svg"
   },
   {
-    "repository": "swift-library/skills",
-    "icon": "skills",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
     "repository": "swift-library/swift-redux",
     "icon": "swift-redux",
     "path": "Documentation/Assets/Logo.svg"

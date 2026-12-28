@@ -114,28 +114,6 @@
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
-    "swift-library/skills": {
-      "default_branch": "master",
-      "description": "Build and maintain Swift packages and Apple apps with agent skills.",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "claude-code",
-        "codex",
-        "ios",
-        "macos",
-        "swift",
-        "swiftui",
-        "uikit"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
-      ]
-    },
     "swift-library/swift-library.github.io": {
       "default_branch": "master",
       "description": "Find Swift packages, copy install commands, and read their API documentation.",

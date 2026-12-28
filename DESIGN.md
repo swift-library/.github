@@ -427,19 +427,6 @@ appearances and web sizes derive from these layers and this entry.
       "texture": "grid",
       "glyph_rotation": -45
     },
-    "skills": {
-      "hue": 260,
-      "face_colors": [
-        "oklch(0.4 0.01 260)",
-        "oklch(0.33 0.01 260)"
-      ],
-      "neutral_bands": "glow",
-      "bands": 3,
-      "glyph": "spark",
-      "glyph_hue": 92,
-      "texture": "constellation",
-      "glyph_rotation": -45
-    },
     "swift-redux": {
       "hue": 312,
       "face_colors": [

@@ -130,19 +130,6 @@
           "about": "Install swift-library command-line tools from release archives verified by SHA-256."
         }
       ]
-    },
-    {
-      "title": "Agent skills",
-      "repositories": [
-        {
-          "name": "skills",
-          "outcome": "Build and maintain Swift packages and Apple apps with agent skills.",
-          "icon": "https://raw.githubusercontent.com/swift-library/skills/HEAD/Documentation/Assets/Logo.png",
-          "kind": "distribution",
-          "title": "skills",
-          "about": "Build and maintain Swift packages and Apple apps with agent skills."
-        }
-      ]
     }
   ],
   "maintainer": {
