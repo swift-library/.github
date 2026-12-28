@@ -173,33 +173,12 @@ for validation and publication steps.
 
 ## Package Template
 
-New packages are created from `swift-package-template`, which is published
-one way from its producers. The paths declared in [.github/template-composition.json](.github/template-composition.json) are generated from each
-producer's latest `[v]MAJOR.MINOR.PATCH` release; the template owns the rest of
-its files, including `Package.swift`, `Sources`, `Tests`, `VERSION` and
-`CHANGELOG.md`.
+New packages are created from `swift-package-template`. The template directly
+owns and maintains its repository files (`Package.swift`, `Sources`, `Tests`,
+`README.md`, `AGENTS.md`, `Documentation/`, `VERSION`, `CHANGELOG.md`,
+`LICENSE.txt`, `NOTICE`, `.swift-format`, `.spi.yml`, `.gitignore`, and
+`.github/dependabot.yml`) under these shared organization standards. Its CI
+callers pin `github-workflows` by commit.
 
-- Generated paths are never edited in the template. Change the producer and
-  release it; the next publication carries the change.
-- After a producer release, run the
-  [template publisher](https://github.com/swift-library/github-workflows#package-template-publication)
-  from checkouts of this repository and the template at their default
-  branches. It regenerates every declared path from each producer's latest
-  release and opens one pull request in the template, which the template's
-  required checks gate. No App holds credentials for cross-repository pull
-  requests, so a maintainer runs it with their own.
-- Standard files that no generator produces, such as `LICENSE.txt`, `NOTICE`,
-  `.swift-format`, `.spi.yml`, `.gitignore` and `.github/dependabot.yml`, follow
-  these standards and are maintained by the repository steward, like every
-  other repository's. The CI callers pin github-workflows by commit.
-- Packages created from the template own their copies. Documentation rule
-  changes reach them through each package's documentation audit.
-
-Each generator names its producer repository, the command run from the root
-of that repository's release checkout, and the template path of each file it
-generates. In the command, `{template}` is the template checkout, `{output}`
-an empty directory that receives the generated files and `{declaration}` this
-repository's checkout. Every generator from one repository runs from the same
-release.
-
-The composition manifest lives in [.github/template-composition.json](.github/template-composition.json).
+Packages created from the template own their copies; standard updates reach
+them through each package's maintenance and audit workflow.
