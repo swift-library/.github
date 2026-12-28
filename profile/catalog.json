@@ -64,14 +64,6 @@
           "about": "Generate Swift sources and resource files from Python templates during SwiftPM builds."
         },
         {
-          "name": "swift-package-template",
-          "outcome": "A complete Swift package to create new swift-library packages from, with shared CI and release checks.",
-          "icon": "https://raw.githubusercontent.com/swift-library/swift-package-template/HEAD/Documentation/Assets/Logo.png",
-          "kind": "distribution",
-          "title": "swift-package-template",
-          "about": "A complete Swift package to create new swift-library packages from, with shared CI and release checks."
-        },
-        {
           "name": "github-workflows",
           "outcome": "Shared GitHub Actions workflows and checks for swift-library repositories.",
           "icon": "https://raw.githubusercontent.com/swift-library/.github/HEAD/Documentation/Assets/Logo.png",

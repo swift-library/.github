@@ -170,25 +170,6 @@
         "refs/tags/[0-9]*.[0-9]*.[0-9]*"
       ]
     },
-    "swift-library/swift-package-template": {
-      "default_branch": "master",
-      "description": "A complete Swift package to create new swift-library packages from, with shared CI and release checks.",
-      "topics": [
-        "developer-tools",
-        "github-actions",
-        "release-automation",
-        "swift",
-        "swift-package-manager",
-        "template"
-      ],
-      "required_checks": [
-        "policy / policy",
-        "validate / result"
-      ],
-      "release_tag_patterns": [
-        "refs/tags/[0-9]*.[0-9]*.[0-9]*"
-      ]
-    },
     "swift-library/swift-data-writable": {
       "default_branch": "master",
       "description": "Insert, delete, and reorder SwiftData query results through a projected collection.",

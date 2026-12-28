@@ -5,11 +5,6 @@
     "path": "Documentation/Assets/Logo.svg"
   },
   {
-    "repository": "swift-library/swift-package-template",
-    "icon": "swift-package-template",
-    "path": "Documentation/Assets/Logo.svg"
-  },
-  {
     "repository": "swift-library/homebrew-tap",
     "icon": "homebrew-tap",
     "path": "Documentation/Assets/Logo.svg"

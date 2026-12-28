@@ -170,15 +170,3 @@ Maintainers review each candidate and update the tap through the normal signed
 pull-request flow. See the tap's
 [Release Updates](https://github.com/swift-library/homebrew-tap/blob/master/Documentation/ReleaseUpdates.md)
 for validation and publication steps.
-
-## Package Template
-
-New packages are created from `swift-package-template`. The template directly
-owns and maintains its repository files (`Package.swift`, `Sources`, `Tests`,
-`README.md`, `AGENTS.md`, `Documentation/`, `VERSION`, `CHANGELOG.md`,
-`LICENSE.txt`, `NOTICE`, `.swift-format`, `.spi.yml`, `.gitignore`, and
-`.github/dependabot.yml`) under these shared organization standards. Its CI
-callers pin `github-workflows` by commit.
-
-Packages created from the template own their copies; standard updates reach
-them through each package's maintenance and audit workflow.

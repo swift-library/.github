@@ -367,15 +367,6 @@ appearances and web sizes derive from these layers and this entry.
       "texture": "dots",
       "glyph_rotation": 0
     },
-    "swift-package-template": {
-      "hue": 58,
-      "mode": "deepen",
-      "bands": 3,
-      "glyph": "dashed_plus",
-      "texture": "lines",
-      "glyph_rotation": 0,
-      "glyph_scale": 0.32
-    },
     "homebrew-tap": {
       "hue": 84,
       "mode": "deepen",

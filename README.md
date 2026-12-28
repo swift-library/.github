@@ -44,7 +44,7 @@ jobs:
 
 ## Install
 
-Follow [package adoption](CONTRIBUTING.md#new-packages) to add package-owned configuration and callers pinned to full commit SHAs. Start a new repository with the [package template](https://github.com/swift-library/swift-package-template).
+Follow [package adoption](CONTRIBUTING.md#new-packages) to add package-owned configuration and callers pinned to full commit SHAs.
 
 ## Usage
 

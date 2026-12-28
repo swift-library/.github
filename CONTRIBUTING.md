@@ -42,10 +42,9 @@ describes where to ask usage questions.
 
 ## New packages
 
-Create a repository from
-[swift-package-template](https://github.com/swift-library/swift-package-template)
-and follow its identity setup. Declare package validation in
-`.github/swift-package.json` and release metadata in `.github/release.json`.
+Initialize a SwiftPM repository under the organization's shared standards.
+Declare package validation in `.github/swift-package.json` and release metadata
+in `.github/release.json`.
 Use the [github-workflows README](https://github.com/swift-library/github-workflows#readme)
 for the job catalog, caller interfaces, package requirements and pinning.
 Declare exactly `policy / policy` and
